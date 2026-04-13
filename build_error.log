@@ -1,0 +1,29 @@
+
+> vite-react-app@0.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2145 modules transformed.
+x Build failed in 5.85s
+error during build:
+src/views/Arena.jsx (5:61): "PowerOctagon" is not exported by "node_modules/lucide-react/dist/esm/lucide-react.js", imported by "src/views/Arena.jsx".
+file: /home/ajin/Antigravity programs/guess the game/src/views/Arena.jsx:5:61
+
+3: import useGameStore from '../store/useGameStore';
+4: import { synth } from '../utils/audioApi';
+5: import { ArrowUpCircle, ArrowDownCircle, Clock, Play, Pause, PowerOctagon } from 'lucide-react';
+                                                                ^
+6: 
+7: const AvatarBadge = ({ shape, colorClass }) => {
+
+    at getRollupError (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/parseAst.js:406:41)
+    at error (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/parseAst.js:402:42)
+    at Module.error (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:17380:16)
+    at Module.traceVariable (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:17813:29)
+    at ModuleScope.findVariable (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:15403:39)
+    at ReturnValueScope.findVariable (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:5676:38)
+    at FunctionBodyScope.findVariable (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:5676:38)
+    at Identifier.bind (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:5450:40)
+    at CallExpression.bind (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:2828:28)
+    at CallExpression.bind (file:///home/ajin/Antigravity%20programs/guess%20the%20game/node_modules/rollup/dist/es/shared/node-entry.js:12512:15)

@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-navy text-white font-inter m-0 p-0 overflow-y-auto overflow-x-hidden;
+    /* Adding a mesh gradient to mesh well with the starfield */
+    background: radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.08), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(112, 40, 255, 0.1), transparent 35%);
+    background-color: #0a0b1e;
+    background-attachment: fixed;
+  }
+}
+
+/* Starfield Animation */
+.stars, .stars2, .stars3 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: transparent;
+}
+
+.stars {
+  animation: animStar 50s linear infinite;
+  box-shadow: 10px 10px #7028ff, 20vw 50vh #00f2fe, 50vw 80vh #fff, 80vw 20vh #7028ff, 60vw 60vh #fff, 90vw 90vh #00f2fe, 10vw 80vh #fff, 30vw 20vh #fff;
+  width: 2px;
+  height: 2px;
+}
+.stars::after {
+  content: " ";
+  position: absolute;
+  top: 100vh;
+  width: 2px;
+  height: 2px;
+  box-shadow: inherit;
+}
+.stars2 {
+  animation: animStar 100s linear infinite;
+  box-shadow: 5vw 50vh #fff, 40vw 30vh #7028ff, 70vw 70vh #00f2fe, 20vw 90vh #7028ff, 80vw 50vh #fff, 30vw 80vh #fff, 90vw 10vh #00f2fe;
+  width: 3px;
+  height: 3px;
+}
+.stars2::after {
+  content: " ";
+  position: absolute;
+  top: 100vh;
+  width: 3px;
+  height: 3px;
+  box-shadow: inherit;
+}
+@keyframes animStar {
+  from { transform: translateY(0px) }
+  to { transform: translateY(-100vh) }
+}
+
+/* Custom utility classes */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl shadow-2xl;
+}
+
+.isometric-cube {
+  transform-style: preserve-3d;
+  transform: rotateX(-30deg) rotateY(45deg);
+  transition: transform 1s ease-in-out;
+}
+.isometric-cube.shattered {
+  transform: rotateX(0deg) rotateY(0deg) scale(1.5);
+  transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 10px #00f2fe, 0 0 20px #00f2fe;
+}
+.neon-text-purple {
+  text-shadow: 0 0 10px #7028ff, 0 0 20px #7028ff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 11, 30, 0.5); 
+}
+::-webkit-scrollbar-thumb {
+  background: #7028ff; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f2fe; 
+}
